@@ -137,20 +137,14 @@ body {
 .logo-marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
   min-block-size: 3rem;
-  padding: 0.35rem 0.6rem;
+  padding: 0;
   background: transparent;
-  border: 1.5px solid transparent;
-  border-radius: 10px;
+  border: none;
+  border-radius: 50%;
   cursor: pointer;
   color: var(--borgoña);
   text-decoration: none;
-}
-
-.logo-marca:hover {
-  background-color: var(--bg-crema-suave);
-  border-color: var(--borde-fino);
 }
 
 .monograma-oro {
@@ -160,14 +154,20 @@ body {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  border: 2px solid var(--oro-decorativo);
+  border: 2px solid #a88438;
   background-color: var(--bg-porcelana);
   font-family: var(--fuente-titulos);
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--oro-oscuro);
+  color: #a88438;
   flex-shrink: 0;
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+
+.logo-marca:hover .monograma-oro {
+  border-color: var(--borgoña);
+  color: var(--borgoña);
 }
 
 .texto-logo {
@@ -321,7 +321,391 @@ body {
 }
 
 /* ==========================================================================
-   HERO EDITORIAL A PANTALLA COMPLETA (100vw x 100vh)
+   TAPA DURA Y CONTRATAPA DEL LIBRO (BORGOÑA Y ORO ENVEJECIDO)
+   ========================================================================== */
+.tapa-dura {
+  position: relative;
+  background-color: #581724;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 232, 185, 0.08) 0%, transparent 65%),
+    linear-gradient(160deg, #641b2a 0%, #4b121e 100%);
+  color: #f6ebd4;
+  border: 2px solid #c8a65a;
+  border-radius: var(--radio-tarjeta);
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  box-shadow:
+    0 16px 36px rgba(34, 14, 18, 0.24),
+    inset 0 0 0 10px #581724,
+    inset 0 0 0 11px rgba(200, 166, 90, 0.45);
+}
+
+.tapa-cabeza,
+.tapa-pie {
+  font-size: calc(var(--escala-pequena) * 0.85);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e2c57e;
+}
+
+.tapa-centro,
+.contratapa-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 34rem;
+}
+
+.sello-tapa-oro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(4.5rem, 10vw, 5.75rem);
+  height: clamp(4.5rem, 10vw, 5.75rem);
+  border-radius: 50%;
+  border: 2px solid #d4b46a;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f0d797;
+}
+
+.sello-tapa-oro.sello-pequeno {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.2rem;
+}
+
+.tapa-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.15rem, 1.6rem + 2.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fbf2de;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.tapa-prefijo {
+  display: block;
+  font-size: 0.54em;
+  font-style: italic;
+  font-weight: 600;
+  color: #e2c57e;
+  margin-bottom: 0.35rem;
+}
+
+.divisor-europeo.divisor-tapa {
+  background-color: #d4b46a;
+  margin: 0.35rem auto;
+}
+
+.tapa-subtitulo {
+  margin: 0;
+  font-size: calc(var(--escala-pequena) * 0.95);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: #eedcb3;
+  max-width: 34ch;
+}
+
+.contratapa-dura {
+  justify-content: space-between;
+}
+
+.contratapa-centro {
+  margin: auto 0;
+}
+
+.contratapa-resena {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  line-height: 1.45;
+  color: #fbf2de;
+  margin: 0;
+  max-width: 30ch;
+}
+
+.contratapa-autor {
+  margin: 0;
+  font-size: var(--escala-pequena);
+  color: #e2c57e;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   HOJA DE AGRADECIMIENTOS Y CRÉDITOS
+   ========================================================================== */
+.bloques-creditos {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.cita-delia-creditos {
+  margin: 0;
+  padding: 1.4rem 1.6rem;
+  background-color: var(--bg-crema-suave);
+  border-left: 4px solid var(--oro-decorativo);
+  border-radius: 0 10px 10px 0;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: calc(var(--escala-cuerpo) * 1.22);
+  line-height: 1.55;
+  color: var(--tinta-principal);
+}
+
+.cita-delia-creditos p {
+  margin: 0 0 1rem;
+}
+
+.cita-delia-creditos p:last-child {
+  margin-bottom: 0;
+}
+
+.bloque-credito-item p {
+  margin: 0.5rem 0 0;
+  max-width: 56ch;
+  color: var(--tinta-secundaria);
+}
+
+.firma-delia-creditos {
+  margin: 1rem 0 0;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: calc(var(--escala-cuerpo) * 1.18);
+  line-height: 1.5;
+  color: var(--tinta-principal);
+}
+
+.firma-delia-creditos strong {
+  font-style: normal;
+  color: var(--borgoña);
+}
+
+.firma-delia-creditos span {
+  font-family: var(--fuente-cuerpo);
+  font-style: normal;
+  font-size: calc(var(--escala-pequena) * 0.88);
+  color: var(--tinta-suave);
+}
+
+/* Reproductor sencillo de voz dentro de citas */
+.contenedor-audio-cita {
+  margin-top: 1.15rem;
+}
+
+.reproductor-delia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  margin-top: 0.85rem;
+  font-family: var(--fuente-cuerpo);
+  font-style: normal;
+}
+
+.btn-audio-delia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.85rem;
+  padding: 0.45rem 1.05rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: calc(var(--escala-pequena) * 0.95);
+  font-weight: 600;
+  color: var(--borgoña);
+  background-color: var(--bg-porcelana);
+  border: 1.5px solid var(--oro-decorativo);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-audio-delia:hover {
+  background-color: #efe4cf;
+  border-color: var(--borgoña);
+}
+
+.btn-audio-delia[aria-pressed="true"] {
+  background-color: var(--borgoña);
+  border-color: var(--borgoña);
+  color: #ffffff;
+}
+
+.icono-audio {
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.estado-audio-delia {
+  font-size: calc(var(--escala-pequena) * 0.85);
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra-progreso-audio {
+  flex-basis: 100%;
+  height: 3px;
+  background-color: var(--borde-fino);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barra-progreso-relleno {
+  width: 0%;
+  height: 100%;
+  background-color: var(--borgoña);
+  transition: width 0.15s linear;
+}
+
+/* Recuerdo personal de Delia (historia de la receta) */
+.recuerdo-delia {
+  margin: 0 0 1.75rem;
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  border-left: 2px solid var(--oro-decorativo);
+}
+
+.recuerdo-delia p {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: calc(var(--escala-cuerpo) * 1.12);
+  line-height: 1.55;
+  color: var(--tinta-secundaria);
+  max-width: 56ch;
+}
+
+/* Bot\u00f3n y ventana de video */
+.fila-video-receta {
+  margin: -0.75rem 0 1.75rem;
+}
+
+.btn-video-receta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.85rem;
+  padding: 0.45rem 1.15rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: calc(var(--escala-pequena) * 0.95);
+  font-weight: 600;
+  color: var(--borgo\u00f1a);
+  background-color: var(--bg-porcelana);
+  border: 1.5px solid var(--oro-decorativo);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-video-receta:hover {
+  background-color: #efe4cf;
+  border-color: var(--borgo\u00f1a);
+}
+
+.dialogo-video {
+  width: min(52rem, 94vw);
+  padding: 0;
+  border: 2px solid var(--oro-decorativo);
+  border-radius: var(--radio-tarjeta);
+  background-color: var(--bg-porcelana);
+  color: var(--tinta-principal);
+  overflow: hidden;
+}
+
+.dialogo-video::backdrop {
+  background-color: rgba(36, 27, 20, 0.62);
+}
+
+.cabecera-dialogo-video {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--borde-fino);
+}
+
+.titulo-dialogo-video {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: calc(var(--escala-cuerpo) * 1.25);
+  font-weight: 700;
+  color: var(--borgo\u00f1a);
+}
+
+.btn-cerrar-video {
+  flex-shrink: 0;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  font-size: 1.15rem;
+  color: var(--borgo\u00f1a);
+  background-color: var(--bg-crema-suave);
+  border: 1.5px solid var(--borde-fino);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-cerrar-video:hover {
+  background-color: #efe4cf;
+  border-color: var(--borgo\u00f1a);
+}
+
+.cuerpo-dialogo-video {
+  background-color: #000000;
+}
+
+.cuerpo-dialogo-video video,
+.cuerpo-dialogo-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.aviso-video {
+  margin: 0;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-style: italic;
+  color: #f6ebd4;
+}
+
+.ficha-edicion {
+  margin: 0.5rem 0 0;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--bg-crema-suave);
+  border: 1px solid var(--borde-fino);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.ficha-edicion dt {
+  font-size: calc(var(--escala-pequena) * 0.82);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oro-oscuro);
+}
+
+.ficha-edicion dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  color: var(--tinta-principal);
+}
+
+/* ==========================================================================
+   HERO EDITORIAL A PANTALLA COMPLETA (PORTADA INTERIOR)
    ========================================================================== */
 .portada-hero-pantalla {
   width: 100%;
@@ -344,22 +728,18 @@ body {
 .portada-hero {
   width: 100%;
   max-width: 52rem;
-  min-block-size: auto;
-  padding: clamp(1.25rem, 4.2vw, 3.5rem);
+  aspect-ratio: 210 / 297;
+  flex-shrink: 0;
+  padding: clamp(1rem, 4.2vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
-  gap: clamp(1.5rem, 3.5vw, 2.25rem);
+  gap: clamp(0.75rem, 3vw, 2.25rem);
+  overflow: hidden;
   box-shadow:
     0 12px 30px rgba(48, 34, 20, 0.11),
     0 2px 6px rgba(48, 34, 20, 0.06);
-}
-
-@media (min-width: 40rem) {
-  .portada-hero {
-    min-block-size: min(73rem, 125vw);
-  }
 }
 
 /* Zona Superior de Portada */
@@ -524,24 +904,17 @@ body {
 }
 
 .divisor-editorial {
-  width: min(19rem, 100%);
-  margin: 0.2rem 0 1rem;
-  color: var(--oro-oscuro);
+  width: min(14rem, 75%);
+  height: 1px;
+  background-color: var(--oro-decorativo);
+  margin: 0.35rem 0 1.1rem;
 }
 
 .divisor-europeo {
-  display: flex;
-  justify-content: center;
-  width: min(20rem, 85%);
-  margin: 0.35rem auto 0.95rem;
-  color: var(--oro-oscuro);
-}
-
-.divisor-svg-libro {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: var(--oro-oscuro);
+  width: min(16rem, 75%);
+  height: 1px;
+  background-color: var(--oro-decorativo);
+  margin: 0.5rem auto 1.1rem;
 }
 
 .dedicatoria {
@@ -603,20 +976,16 @@ body {
 .hoja-a4 {
   width: 100%;
   max-width: 52rem; /* ~832px: ancho clásico de hoja A4 en lectura web */
-  min-block-size: auto;
-  padding: clamp(1.25rem, 4vw, 3.25rem);
+  aspect-ratio: 210 / 297;
+  flex-shrink: 0;
+  padding: clamp(1rem, 4vw, 3.25rem);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   scroll-margin-top: 5.5rem;
   box-shadow:
     0 12px 30px rgba(48, 34, 20, 0.11),
     0 2px 6px rgba(48, 34, 20, 0.06);
-}
-
-@media (min-width: 40rem) {
-  .hoja-a4 {
-    min-block-size: min(73rem, 125vw);
-  }
 }
 
 .portada-hero-pantalla {
@@ -642,6 +1011,10 @@ body {
   margin: 0 0 0.75rem;
   text-align: center;
   text-wrap: balance;
+}
+
+.titulo-indice-grande {
+  font-size: var(--escala-titulo-h1);
 }
 
 .lista-capitulos-indice {
@@ -835,8 +1208,6 @@ body {
 }
 
 .cabecera-receta {
-  border-bottom: 1.5px solid var(--borde-fino);
-  padding-bottom: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
@@ -851,14 +1222,47 @@ body {
 
 .pie-pagina-hoja {
   margin-top: auto;
-  padding-top: 2rem;
-  text-align: center;
+  padding-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
   font-family: var(--fuente-cuerpo);
   font-variant-numeric: tabular-nums;
   font-size: calc(var(--escala-pequena) * 0.88);
   font-weight: 500;
-  letter-spacing: 0.12em;
   color: var(--tinta-suave);
+}
+
+.num-pie-hoja {
+  grid-column: 2;
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+
+.pie-pagina-hoja > a {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.reclamo-continua {
+  grid-column: 3;
+  text-align: right;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.08em;
+  color: var(--oro-oscuro);
+  white-space: nowrap;
+}
+
+.cabezal-continuacion {
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--borde-fino);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: calc(var(--escala-pequena) * 1.05);
+  color: var(--oro-oscuro);
 }
 
 .titulo-receta {
@@ -964,6 +1368,26 @@ body {
   border: 1px solid var(--borde-fino);
   border-radius: 10px;
   padding: 1.2rem 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.bloque-ingredientes.continua-abajo {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0;
+}
+
+.bloque-ingredientes.viene-de-arriba {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding-top: 0.55rem;
+}
+
+.bloque-ingredientes.viene-de-arriba .item-ingrediente:first-child {
+  border-top: 1px solid var(--borde-fino);
 }
 
 .subtitulo-receta {
@@ -1133,6 +1557,33 @@ body {
   }
 }
 
+@media (max-width: 47.99rem) {
+  .portada-hero,
+  .tapa-dura,
+  .hoja-creditos {
+    font-size: clamp(0.74rem, 2.35vw, 1.05rem);
+  }
+
+  .camafeo-dorado {
+    width: clamp(92px, 24vw, 180px);
+    padding: 5px;
+  }
+
+  .portada-hero .titulo-principal {
+    font-size: clamp(1.35rem, 5vw, 2.4rem);
+  }
+
+  .tapa-titulo {
+    font-size: clamp(1.5rem, 5.5vw, 2.6rem);
+  }
+
+  .sello-tapa-oro {
+    width: clamp(3rem, 11vw, 4.5rem);
+    height: clamp(3rem, 11vw, 4.5rem);
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
+  }
+}
+
 @media (min-width: 90rem) {
   body[data-text-size="normal"] {
     --escala-cuerpo: 1.18rem;
@@ -1173,6 +1624,9 @@ body {
   .pie-hoja-indice,
   .navegacion-paginas-libro,
   .btn-desplegar-platos,
+  .reproductor-delia,
+  .fila-video-receta,
+  .dialogo-video,
   .ayuda-checkbox,
   .pie-pagina {
     display: none !important;
@@ -1196,10 +1650,16 @@ body {
   .hoja-a4,
   .portada-hero {
     max-width: 100%;
-    min-block-size: 268mm;
+    aspect-ratio: auto;
+    block-size: 273mm;
     box-shadow: none;
     break-after: page;
     page-break-after: always;
+  }
+
+  .tapa-dura {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .tarjeta-porcelana {

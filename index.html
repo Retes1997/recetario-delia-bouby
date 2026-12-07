@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
-  <script src="recetas.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261207">
+  <script src="recetas.js?v=20261207" defer></script>
+  <script src="app.js?v=20261207" defer></script>
 </head>
 <body data-text-size="normal">
   <a href="#indice-recetario" class="skip-link">Ir al índice del recetario</a>
@@ -20,7 +20,7 @@
   <!-- Header minimalista: Logo a la izquierda + Botón de menú hamburguesa a la derecha -->
   <header class="barra-superior">
     <div class="barra-superior-interior">
-      <a href="#portada" id="btn-logo-inicio" class="logo-marca" aria-label="Ir a la portada de Delia Bouby Morales">
+      <a href="#tapa-libro" id="btn-logo-inicio" class="logo-marca" aria-label="Ir a la tapa del libro de Delia Bouby Morales">
         <span class="monograma-oro" aria-hidden="true">DBM</span>
       </a>
 
@@ -66,18 +66,44 @@
     <div id="anuncio-estado" class="visually-hidden" aria-live="polite"></div>
 
     <!-- ==========================================
-         HOJA 1: PORTADA EDITORIAL A4 (3 ZONAS)
+         TAPA EXTERIOR (CUBIERTA DURA DEL LIBRO)
+         ========================================== -->
+    <section id="tapa-libro" class="portada-hero-pantalla" aria-labelledby="titulo-tapa">
+      <div class="tapa-dura hoja-a4">
+        <header class="tapa-cabeza">
+          <span>Primera Edición · 2026</span>
+        </header>
+
+        <div class="tapa-centro">
+          <div class="sello-tapa-oro" aria-hidden="true">DBM</div>
+
+          <h2 id="titulo-tapa" class="tapa-titulo">
+            <span class="tapa-prefijo">El Recetario de</span>
+            <span>Delia Bouby Morales</span>
+          </h2>
+
+          <div class="divisor-europeo divisor-tapa" aria-hidden="true"></div>
+
+          <p class="tapa-subtitulo">
+            Cocina Sana y Hierbas Naturales para Toda Clase de Enfermedades
+          </p>
+        </div>
+
+        <footer class="tapa-pie">
+          <span>Parcoy, Pataz, La Libertad</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HOJA 1 INTERIOR: PORTADA EDITORIAL A4
          ========================================== -->
     <section id="portada" class="portada-hero-pantalla" aria-labelledby="titulo-portada">
       <div class="tarjeta-porcelana portada-hero">
-        <!-- Zona Superior: Cabeza de edición -->
+        <!-- Zona Superior: Lema de la obra -->
         <header class="portada-cabeza">
-          <div class="portada-cintillo-meta">
-            <span>Edición Familiar</span>
-            <span>Parcoy, Pataz, La Libertad</span>
-          </div>
           <p class="subtitulo-coleccion portada-lema">
-            Cocina Sana · Hierbas Naturales para Toda Clase de Enfermedades
+            Cocina Sana y Hierbas Naturales para Toda Clase de Enfermedades
           </p>
         </header>
 
@@ -109,14 +135,7 @@
                 <span id="nombre-principal-portada">Delia Bouby Morales</span>
               </h1>
 
-              <div class="divisor-editorial" aria-hidden="true">
-                <svg class="divisor-svg-libro" viewBox="0 0 280 26" aria-hidden="true">
-                  <line x1="0" y1="13" x2="124" y2="13" stroke="currentColor" stroke-width="1.05"/>
-                  <polygon points="136,4 144,4 144,8 148,8 148,17 144,17 144,21 136,21 136,17 132,17 132,8 136,8" fill="none" stroke="currentColor" stroke-width="1.1"/>
-                  <polygon points="140,9.5 143.5,13 140,16.5 136.5,13" fill="currentColor"/>
-                  <line x1="156" y1="13" x2="280" y2="13" stroke="currentColor" stroke-width="1.05"/>
-                </svg>
-              </div>
+              <div class="divisor-editorial" aria-hidden="true"></div>
 
               <div id="dedicatoria-portada" class="dedicatoria">
                 <p>
@@ -141,23 +160,45 @@
     </section>
 
     <!-- ==========================================
-         HOJA 2: ÍNDICE DEL LIBRO (FORMATO A4)
+         HOJA 2 INTERIOR: AGRADECIMIENTOS Y CRÉDITOS
          ========================================== -->
     <div class="contenedor-libro-a4">
-      <section id="indice-recetario" class="tarjeta-porcelana hoja-a4 hoja-indice" aria-labelledby="titulo-indice">
-        <p class="subtitulo-coleccion centro">Índice del Recetario</p>
-        <h2 id="titulo-indice" class="titulo-seccion">
-          Elija qué desea preparar hoy
-        </h2>
+      <section id="creditos-agradecimientos" class="tarjeta-porcelana hoja-a4 hoja-creditos" aria-labelledby="titulo-creditos">
+        <h2 id="titulo-creditos" class="titulo-seccion">Unas palabras de Delia</h2>
 
-        <div class="divisor-europeo" aria-hidden="true">
-          <svg class="divisor-svg-libro" viewBox="0 0 280 26" aria-hidden="true">
-            <line x1="0" y1="13" x2="124" y2="13" stroke="currentColor" stroke-width="1.05"/>
-            <polygon points="136,4 144,4 144,8 148,8 148,17 144,17 144,21 136,21 136,17 132,17 132,8 136,8" fill="none" stroke="currentColor" stroke-width="1.1"/>
-            <polygon points="140,9.5 143.5,13 140,16.5 136.5,13" fill="currentColor"/>
-            <line x1="156" y1="13" x2="280" y2="13" stroke="currentColor" stroke-width="1.05"/>
-          </svg>
+        <div class="divisor-europeo" aria-hidden="true"></div>
+
+        <div class="bloques-creditos">
+          <blockquote class="cita-delia-creditos">
+            <p>
+              “Gracias de corazón a mi familia, a mis hijos, a mis nietos y a todas las amistades que
+              siempre nos acompañan y se sientan a nuestra mesa. Todo lo que he aprendido de comida
+              sana y de hierbas naturales lo comparto aquí con mucho cariño, esperando que les sirva
+              y les haga bien en su casa.
+            </p>
+            <p>
+              Estas recetas y remedios los he tenido apuntados en mi cuaderno desde hace muchos años.
+              Como siempre quise compartirlos con ustedes, mi nieto me está ayudando a pasarlos en
+              limpio, tal como yo los preparo, para que queden guardados en este libro.”
+            </p>
+            <div id="audio-palabras-delia" class="contenedor-audio-cita"></div>
+          </blockquote>
+
+          <p class="firma-delia-creditos">
+            Con cariño,<br>
+            <strong>Delia Bouby Morales</strong><br>
+            <span>Parcoy, Pataz, La Libertad · 2026</span>
+          </p>
         </div>
+      </section>
+
+      <!-- ==========================================
+           HOJA 3 INTERIOR: ÍNDICE DEL LIBRO
+           ========================================== -->
+      <section id="indice-recetario" class="tarjeta-porcelana hoja-a4 hoja-indice" aria-labelledby="titulo-indice">
+        <h2 id="titulo-indice" class="titulo-seccion titulo-indice-grande">Índice</h2>
+
+        <div class="divisor-europeo" aria-hidden="true"></div>
 
         <nav aria-label="Índice de capítulos y recetas">
           <div id="lista-categorias" class="lista-capitulos-indice">
@@ -167,13 +208,44 @@
       </section>
 
       <!-- ==========================================
-           HOJAS 3..N: TODAS LAS RECETAS EN HOJAS A4
+           HOJAS DE RECETAS EN FORMATO A4
            ========================================== -->
       <div id="contenedor-hojas-recetas" class="contenedor-hojas-recetas">
         <!-- Se llena dinámicamente desde app.js -->
       </div>
+
+      <!-- ==========================================
+           CONTRATAPA EXTERIOR (CIERRE DEL LIBRO)
+           ========================================== -->
+      <section id="contratapa-libro" class="tapa-dura contratapa-dura hoja-a4" aria-label="Contratapa del libro">
+        <div class="contratapa-centro">
+          <div class="sello-tapa-oro sello-pequeno" aria-hidden="true">DBM</div>
+
+          <div class="divisor-europeo divisor-tapa" aria-hidden="true"></div>
+
+          <p class="contratapa-resena">
+            “Cuidar la salud con comida sencilla y hierbas de la tierra es una forma silenciosa de
+            querer a los nuestros.”
+          </p>
+          <p class="contratapa-autor">
+            Delia Bouby Morales · Parcoy, Pataz, La Libertad
+          </p>
+        </div>
+
+        <footer class="tapa-pie">
+          <span>Primera Edición · 2026 · Con ayuda de mi nieto</span>
+        </footer>
+      </section>
     </div>
   </main>
+
+  <dialog id="dialogo-video" class="dialogo-video" aria-labelledby="titulo-dialogo-video">
+    <div class="cabecera-dialogo-video">
+      <h2 id="titulo-dialogo-video" class="titulo-dialogo-video"></h2>
+      <button type="button" id="btn-cerrar-video" class="btn-cerrar-video" aria-label="Cerrar video">✕</button>
+    </div>
+    <div id="cuerpo-dialogo-video" class="cuerpo-dialogo-video"></div>
+  </dialog>
 
   <footer class="pie-pagina">
     <p id="texto-pie-pagina">Delia Bouby Morales · Distrito de Parcoy, provincia de Pataz, región La Libertad (6 de marzo de 1941)</p>

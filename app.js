@@ -1,14 +1,12 @@
 /* ==========================================================================
-   LÓGICA DEL RECETARIO DE MAMÁ DELIA
-   Libro continuo en hojas A4 hacia abajo, conectado con enlaces directos
+   LÓGICA DEL RECETARIO DE DELIA BOUBY MORALES
+   Libro continuo en hojas A4 fijas con paginación automática
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const CLAVE_TAMANO = "mamadelia_tamano_texto";
-  const ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
-
   const anuncioEstado = document.getElementById("anuncio-estado");
 
   // Header: Menú hamburguesa
@@ -22,16 +20,19 @@
   const pieFotoAbuelita = document.getElementById("pie-foto-abuelita");
   const nombrePrincipalPortada = document.getElementById("nombre-principal-portada");
   const dedicatoriaPortada = document.getElementById("dedicatoria-portada");
+  const contenedorAudioPalabras = document.getElementById("audio-palabras-delia");
   const listaCategorias = document.getElementById("lista-categorias");
   const contenedorHojasRecetas = document.getElementById("contenedor-hojas-recetas");
   const textoPiePagina = document.getElementById("texto-pie-pagina");
 
-  // Lista ordenada global de recetas para numerar páginas y enlazar hojas
-  const libroOrdenado = [];
-  CATEGORIAS.forEach((cat) => {
-    RECETAS.filter((r) => r.categoria === cat.id).forEach((receta) => {
-      libroOrdenado.push(receta);
-    });
+  // Control global para que solo suene un audio a la vez
+  let reproductorActivo = null;
+
+  // Lista ordenada alfabéticamente (A - Z)
+  const libroOrdenado = [...RECETAS].sort((a, b) => {
+    const tituloA = a.tituloIndice || a.titulo;
+    const tituloB = b.tituloIndice || b.titulo;
+    return tituloA.localeCompare(tituloB, "es", { sensitivity: "base" });
   });
 
   function anunciar(mensaje) {
@@ -41,15 +42,13 @@
     }, 50);
   }
 
-  function obtenerNombreCategoria(idCategoria) {
-    const cat = CATEGORIAS.find((c) => c.id === idCategoria);
-    return cat ? cat.nombre : "Recetario";
-  }
-
-  function obtenerNumeroPagina(idReceta) {
-    const pos = libroOrdenado.findIndex((r) => r.id === idReceta);
-    const num = pos >= 0 ? pos + 1 : 1;
-    return String(num).padStart(2, "0");
+  function obtenerLetraInicial(texto) {
+    return String(texto || "")
+      .trim()
+      .charAt(0)
+      .toUpperCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
   }
 
   /* ------------------------------------------------------------------------
@@ -74,6 +73,7 @@
     }
 
     if (anunciarCambio) {
+      renderizarLibroPaginado();
       anunciar(esGrande ? "Tamaño de letra cambiado a texto grande." : "Tamaño de letra cambiado a texto normal.");
     }
   }
@@ -116,8 +116,120 @@
     });
   }
 
+  function formatearTiempo(segundos) {
+    if (!Number.isFinite(segundos) || segundos < 0) return "0:00";
+    const mins = Math.floor(segundos / 60);
+    const segs = Math.floor(segundos % 60);
+    return `${mins}:${String(segs).padStart(2, "0")}`;
+  }
+
+  function crearReproductorAudio(rutaAudio, etiquetaAria) {
+    const caja = document.createElement("div");
+    caja.className = "reproductor-delia";
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "btn-audio-delia";
+    boton.setAttribute("aria-label", etiquetaAria || "Escuchar a Delia");
+
+    const icono = document.createElement("span");
+    icono.className = "icono-audio";
+    icono.setAttribute("aria-hidden", "true");
+    icono.textContent = "▶";
+
+    const textoBtn = document.createElement("span");
+    textoBtn.textContent = "Escuchar a Delia";
+
+    boton.append(icono, textoBtn);
+
+    const estado = document.createElement("span");
+    estado.className = "estado-audio-delia";
+
+    const barraContenedor = document.createElement("div");
+    barraContenedor.className = "barra-progreso-audio";
+    barraContenedor.hidden = true;
+
+    const barraRelleno = document.createElement("div");
+    barraRelleno.className = "barra-progreso-relleno";
+    barraContenedor.appendChild(barraRelleno);
+
+    caja.append(boton, estado, barraContenedor);
+
+    let audio = null;
+
+    const restablecerBoton = () => {
+      icono.textContent = "▶";
+      textoBtn.textContent = "Escuchar a Delia";
+      boton.setAttribute("aria-pressed", "false");
+    };
+
+    const pausarEste = () => {
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+      restablecerBoton();
+    };
+
+    boton.addEventListener("click", () => {
+      if (!rutaAudio) {
+        estado.textContent = "Grabación pendiente por agregar";
+        return;
+      }
+
+      if (!audio) {
+        audio = new Audio(rutaAudio);
+        audio.preload = "metadata";
+
+        audio.addEventListener("loadedmetadata", () => {
+          barraContenedor.hidden = false;
+          estado.textContent = `0:00 / ${formatearTiempo(audio.duration)}`;
+        });
+
+        audio.addEventListener("timeupdate", () => {
+          if (audio.duration) {
+            const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+            barraRelleno.style.width = `${pct}%`;
+            estado.textContent = `${formatearTiempo(audio.currentTime)} / ${formatearTiempo(audio.duration)}`;
+          }
+        });
+
+        audio.addEventListener("ended", () => {
+          barraRelleno.style.width = "0%";
+          restablecerBoton();
+          if (reproductorActivo === pausarEste) {
+            reproductorActivo = null;
+          }
+        });
+
+        audio.addEventListener("error", () => {
+          estado.textContent = "Grabación no encontrada todavía";
+          restablecerBoton();
+        });
+      }
+
+      if (audio.paused) {
+        if (reproductorActivo && reproductorActivo !== pausarEste) {
+          reproductorActivo();
+        }
+        reproductorActivo = pausarEste;
+        audio.play().then(() => {
+          icono.textContent = "⏸";
+          textoBtn.textContent = "Pausar";
+          boton.setAttribute("aria-pressed", "true");
+          barraContenedor.hidden = false;
+        }).catch(() => {
+          estado.textContent = "No se pudo reproducir el audio";
+        });
+      } else {
+        pausarEste();
+      }
+    });
+
+    return caja;
+  }
+
   /* ------------------------------------------------------------------------
-     Portada e Índice del Libro
+     Portada Interior
      ------------------------------------------------------------------------ */
   function inicializarPortada() {
     if (nombrePrincipalPortada) {
@@ -143,9 +255,19 @@
       }
     });
     fotoAbuelita.src = CONFIG_ABUELITA.fotoPrincipal;
+
+    if (contenedorAudioPalabras) {
+      contenedorAudioPalabras.innerHTML = "";
+      contenedorAudioPalabras.appendChild(
+        crearReproductorAudio(CONFIG_ABUELITA.audioPalabras, "Escuchar las palabras de Delia")
+      );
+    }
   }
 
-  function crearFilaIndice(receta) {
+  /* ------------------------------------------------------------------------
+     Índice Alfabético (A - Z) con número real de hoja
+     ------------------------------------------------------------------------ */
+  function crearFilaIndice(receta, numeroPagina) {
     const li = document.createElement("li");
 
     const enlace = document.createElement("a");
@@ -162,53 +284,54 @@
 
     const pagina = document.createElement("span");
     pagina.className = "pagina-plato-indice";
-    pagina.textContent = `Pág. ${obtenerNumeroPagina(receta.id)}`;
+    pagina.textContent = `Pág. ${String(numeroPagina).padStart(2, "0")}`;
 
     enlace.append(nombre, puntos, pagina);
     li.appendChild(enlace);
     return li;
   }
 
-  function renderizarIndice() {
+  function renderizarIndice(mapaPaginasInicio) {
     listaCategorias.innerHTML = "";
 
-    CATEGORIAS.forEach((cat, idx) => {
-      const recetasCat = RECETAS.filter((r) => r.categoria === cat.id);
+    const gruposPorLetra = new Map();
+    libroOrdenado.forEach((receta) => {
+      const letra = obtenerLetraInicial(receta.tituloIndice || receta.titulo);
+      if (!gruposPorLetra.has(letra)) {
+        gruposPorLetra.set(letra, []);
+      }
+      gruposPorLetra.get(letra).push(receta);
+    });
 
-      const capitulo = document.createElement("section");
-      capitulo.className = "capitulo-indice";
-      capitulo.setAttribute("aria-labelledby", `cat-titulo-${cat.id}`);
+    gruposPorLetra.forEach((recetasLetra, letra) => {
+      const grupo = document.createElement("section");
+      grupo.className = "capitulo-indice";
+      grupo.setAttribute("aria-labelledby", `letra-titulo-${letra}`);
 
       const cabecera = document.createElement("div");
       cabecera.className = "cabecera-capitulo";
 
-      const romano = ROMANOS[idx] || String(idx + 1);
       const titulo = document.createElement("h3");
-      titulo.id = `cat-titulo-${cat.id}`;
+      titulo.id = `letra-titulo-${letra}`;
       titulo.className = "nombre-categoria";
-      titulo.textContent = `${romano}. ${cat.nombre}`;
+      titulo.textContent = letra;
 
       cabecera.appendChild(titulo);
 
       const ul = document.createElement("ul");
       ul.className = "lista-platos-indice";
+      recetasLetra.forEach((receta) => {
+        const numPag = mapaPaginasInicio.get(receta.id) || 1;
+        ul.appendChild(crearFilaIndice(receta, numPag));
+      });
 
-      if (recetasCat.length === 0) {
-        const vacio = document.createElement("p");
-        vacio.className = "indice-pendiente";
-        vacio.textContent = "Espacio listo para agregar las recetas que nos dicte Mamá Delia.";
-        capitulo.append(cabecera, vacio);
-      } else {
-        recetasCat.forEach((receta) => ul.appendChild(crearFilaIndice(receta)));
-        capitulo.append(cabecera, ul);
-      }
-
-      listaCategorias.appendChild(capitulo);
+      grupo.append(cabecera, ul);
+      listaCategorias.appendChild(grupo);
     });
   }
 
   /* ------------------------------------------------------------------------
-     Renderizado de Todas las Hojas de Receta en Formato A4
+     Paginación Automática en Hojas A4 Idénticas
      ------------------------------------------------------------------------ */
   function crearDatoRapido(etiqueta, valor) {
     const div = document.createElement("div");
@@ -221,26 +344,97 @@
     return div;
   }
 
-  function renderizarHojasRecetas() {
+  function crearHojaA4(idHtml, tituloLabel) {
+    const articulo = document.createElement("article");
+    if (idHtml) articulo.id = idHtml;
+    articulo.className = "tarjeta-porcelana hoja-a4 hoja-receta";
+    if (tituloLabel) articulo.setAttribute("aria-label", tituloLabel);
+
+    const pieHoja = document.createElement("footer");
+    pieHoja.className = "pie-pagina-hoja";
+
+    const numSpan = document.createElement("span");
+    numSpan.className = "num-pie-hoja";
+
+    pieHoja.appendChild(numSpan);
+    articulo.appendChild(pieHoja);
+
+    contenedorHojasRecetas.appendChild(articulo);
+    return { articulo, pieHoja, numSpan };
+  }
+
+  function desbordaHoja(articulo) {
+    return articulo.scrollHeight > articulo.clientHeight + 2;
+  }
+
+  function crearBloqueIngredientes(esContinuacion) {
+    const secIng = document.createElement("section");
+    secIng.className = esContinuacion ? "bloque-ingredientes viene-de-arriba" : "bloque-ingredientes";
+
+    if (!esContinuacion) {
+      const h3 = document.createElement("h3");
+      h3.className = "subtitulo-receta";
+      h3.textContent = "Ingredientes";
+      secIng.appendChild(h3);
+    }
+
+    const ul = document.createElement("ul");
+    ul.className = "lista-ingredientes";
+
+    secIng.appendChild(ul);
+    return { secIng, ul };
+  }
+
+  function crearBloquePasos(esContinuacion, inicioDesde) {
+    const secPasos = document.createElement("section");
+    secPasos.className = "bloque-pasos";
+
+    if (!esContinuacion) {
+      const h3 = document.createElement("h3");
+      h3.className = "subtitulo-receta";
+      h3.textContent = "Preparación paso a paso";
+      secPasos.appendChild(h3);
+    }
+
+    const ol = document.createElement("ol");
+    ol.className = "lista-pasos";
+    if (inicioDesde > 0) {
+      ol.style.counterReset = `paso-receta ${inicioDesde}`;
+    }
+
+    secPasos.appendChild(ol);
+    return { secPasos, ol };
+  }
+
+  function renderizarLibroPaginado() {
     contenedorHojasRecetas.innerHTML = "";
-    const total = libroOrdenado.length;
 
-    libroOrdenado.forEach((receta, pos) => {
-      const articulo = document.createElement("article");
-      articulo.id = `receta-${receta.id}`;
-      articulo.className = "tarjeta-porcelana hoja-a4 hoja-receta";
-      articulo.setAttribute("aria-labelledby", `titulo-${receta.id}`);
+    const hojasGeneradas = [];
+    const mapaPaginasInicio = new Map();
 
-      // Cabecera de la hoja
+    libroOrdenado.forEach((receta) => {
+      const paginaInicio = hojasGeneradas.length + 1;
+      mapaPaginasInicio.set(receta.id, paginaInicio);
+
+      let hoja = crearHojaA4(`receta-${receta.id}`, receta.titulo);
+      hojasGeneradas.push(hoja);
+
+      const insertarEnHoja = (elemento) => {
+        hoja.articulo.insertBefore(elemento, hoja.pieHoja);
+      };
+
+      const pasarAHojaNueva = (elemento) => {
+        hoja.articulo.removeChild(elemento);
+        hoja = crearHojaA4(null, receta.titulo);
+        hojasGeneradas.push(hoja);
+        insertarEnHoja(elemento);
+      };
+
+      // 1. Cabecera
       const header = document.createElement("header");
       header.className = "cabecera-receta";
 
-      const etCat = document.createElement("p");
-      etCat.className = "etiqueta-categoria-receta";
-      etCat.textContent = obtenerNombreCategoria(receta.categoria);
-
       const h2 = document.createElement("h2");
-      h2.id = `titulo-${receta.id}`;
       h2.className = "titulo-receta";
       h2.textContent = receta.titulo;
 
@@ -250,12 +444,7 @@
 
       const dl = document.createElement("dl");
       dl.className = "datos-rapidos-receta";
-      if (receta.pendiente) {
-        dl.append(
-          crearDatoRapido("Origen", receta.origen || "Receta familiar"),
-          crearDatoRapido("Estado", "Por dictar con Mamá Delia")
-        );
-      } else if (receta.cuandoTomar) {
+      if (receta.cuandoTomar) {
         dl.append(
           crearDatoRapido("Para", receta.para || "Salud"),
           crearDatoRapido("Cuándo tomar", receta.cuandoTomar),
@@ -269,29 +458,14 @@
         );
       }
 
-      header.append(etCat, h2, resumen, dl);
-      articulo.appendChild(header);
+      header.append(h2, resumen, dl);
+      insertarEnHoja(header);
 
-      const pieHoja = document.createElement("footer");
-      pieHoja.className = "pie-pagina-hoja";
-      pieHoja.textContent = String(pos + 1).padStart(2, "0");
-
-      if (receta.pendiente) {
-        const avisoPendiente = document.createElement("div");
-        avisoPendiente.className = "hoja-pendiente";
-        avisoPendiente.textContent =
-          "Esta hoja del libro está reservada para anotar los ingredientes y pasos exactos tal como los prepara y los dicta Delia Bouby Morales.";
-        articulo.append(avisoPendiente, pieHoja);
-        contenedorHojasRecetas.appendChild(articulo);
-        return;
-      }
-
-      // Fotografía única horizontal (16:9) debajo de la cabecera
+      // 2. Fotografía (16:9)
       const figuraFoto = document.createElement("figure");
       figuraFoto.className = "marco-foto-receta";
 
       const imgReceta = document.createElement("img");
-      imgReceta.loading = "lazy";
       imgReceta.width = 640;
       imgReceta.height = 360;
       imgReceta.alt = `Fotografía de ${receta.titulo}`;
@@ -304,9 +478,39 @@
       imgReceta.src = receta.imagen || CONFIG_ABUELITA.fotoRecetaRespaldo;
 
       figuraFoto.appendChild(imgReceta);
-      articulo.appendChild(figuraFoto);
+      insertarEnHoja(figuraFoto);
+      if (desbordaHoja(hoja.articulo)) {
+        pasarAHojaNueva(figuraFoto);
+      }
 
-      // Consejo de Delia
+      // 2.1 Botón de video (solo si la receta tiene video)
+      if (receta.video) {
+        const filaVideo = document.createElement("div");
+        filaVideo.className = "fila-video-receta";
+
+        const btnVideo = document.createElement("button");
+        btnVideo.type = "button";
+        btnVideo.className = "btn-video-receta";
+        btnVideo.setAttribute("aria-label", `Ver el video de ${receta.titulo}`);
+
+        const iconoVideo = document.createElement("span");
+        iconoVideo.setAttribute("aria-hidden", "true");
+        iconoVideo.textContent = "▶";
+
+        const textoVideo = document.createElement("span");
+        textoVideo.textContent = "Ver video de esta receta";
+
+        btnVideo.append(iconoVideo, textoVideo);
+        btnVideo.addEventListener("click", () => abrirVideo(receta.video, receta.titulo));
+
+        filaVideo.appendChild(btnVideo);
+        insertarEnHoja(filaVideo);
+        if (desbordaHoja(hoja.articulo)) {
+          pasarAHojaNueva(filaVideo);
+        }
+      }
+
+      // 3. Consejo de Delia
       if (receta.notaAbuela) {
         const aside = document.createElement("aside");
         aside.className = "nota-abuela";
@@ -319,24 +523,42 @@
         const pNota = document.createElement("p");
         pNota.textContent = `“${receta.notaAbuela}”`;
 
-        aside.append(h3Nota, pNota);
-        articulo.appendChild(aside);
+        const audioConsejo = crearReproductorAudio(
+          receta.audioNota,
+          `Escuchar el consejo de Delia sobre ${receta.titulo}`
+        );
+
+        aside.append(h3Nota, pNota, audioConsejo);
+        insertarEnHoja(aside);
+        if (desbordaHoja(hoja.articulo)) {
+          pasarAHojaNueva(aside);
+        }
       }
 
-      // Cuerpo lineal único: Ingredientes -> Preparación
-      const cuerpo = document.createElement("div");
-      cuerpo.className = "cuerpo-receta";
+      // 3.1 Recuerdo de Delia (historia personal de la receta)
+      if (receta.recuerdo) {
+        const bloqueRecuerdo = document.createElement("aside");
+        bloqueRecuerdo.className = "recuerdo-delia";
+        bloqueRecuerdo.setAttribute("aria-label", "Recuerdo de Delia");
 
-      const secIng = document.createElement("section");
-      secIng.className = "bloque-ingredientes";
+        const pRecuerdo = document.createElement("p");
+        pRecuerdo.textContent = receta.recuerdo;
 
-      const h3Ing = document.createElement("h3");
-      h3Ing.className = "subtitulo-receta";
-      h3Ing.textContent = "Ingredientes";
+        bloqueRecuerdo.appendChild(pRecuerdo);
+        insertarEnHoja(bloqueRecuerdo);
+        if (desbordaHoja(hoja.articulo)) {
+          pasarAHojaNueva(bloqueRecuerdo);
+        }
+      }
 
-      const ulIng = document.createElement("ul");
-      ulIng.className = "lista-ingredientes";
-      receta.ingredientes.forEach((ing, idxIng) => {
+      // 4. Ingredientes (dividiendo por ítem si no caben en la hoja actual)
+      let bloqueIng = crearBloqueIngredientes(false);
+      insertarEnHoja(bloqueIng.secIng);
+      if (desbordaHoja(hoja.articulo)) {
+        pasarAHojaNueva(bloqueIng.secIng);
+      }
+
+      (receta.ingredientes || []).forEach((ing, idxIng) => {
         const li = document.createElement("li");
         li.className = "item-ingrediente";
 
@@ -353,39 +575,125 @@
 
         label.append(checkbox, span);
         li.appendChild(label);
-        ulIng.appendChild(li);
+        bloqueIng.ul.appendChild(li);
+
+        if (desbordaHoja(hoja.articulo) && bloqueIng.ul.children.length > 1) {
+          bloqueIng.ul.removeChild(li);
+          bloqueIng.secIng.classList.add("continua-abajo");
+          hoja = crearHojaA4(null, receta.titulo);
+          hojasGeneradas.push(hoja);
+          bloqueIng = crearBloqueIngredientes(true);
+          insertarEnHoja(bloqueIng.secIng);
+          bloqueIng.ul.appendChild(li);
+        }
       });
 
-      secIng.append(h3Ing, ulIng);
+      // 5. Preparación paso a paso (dividiendo por paso si no caben en la hoja actual)
+      let bloquePasos = crearBloquePasos(false, 0);
+      insertarEnHoja(bloquePasos.secPasos);
+      if (desbordaHoja(hoja.articulo)) {
+        pasarAHojaNueva(bloquePasos.secPasos);
+      }
 
-      const secPasos = document.createElement("section");
-      secPasos.className = "bloque-pasos";
-
-      const h3Pasos = document.createElement("h3");
-      h3Pasos.className = "subtitulo-receta";
-      h3Pasos.textContent = "Preparación paso a paso";
-
-      const olPasos = document.createElement("ol");
-      olPasos.className = "lista-pasos";
-      receta.pasos.forEach((paso) => {
+      (receta.pasos || []).forEach((paso, idxPaso) => {
         const li = document.createElement("li");
         const span = document.createElement("span");
         span.textContent = paso;
         li.appendChild(span);
-        olPasos.appendChild(li);
+        bloquePasos.ol.appendChild(li);
+
+        if (desbordaHoja(hoja.articulo) && bloquePasos.ol.children.length > 1) {
+          bloquePasos.ol.removeChild(li);
+          hoja = crearHojaA4(null, receta.titulo);
+          hojasGeneradas.push(hoja);
+          bloquePasos = crearBloquePasos(true, idxPaso);
+          insertarEnHoja(bloquePasos.secPasos);
+          bloquePasos.ol.appendChild(li);
+        }
       });
-
-      secPasos.append(h3Pasos, olPasos);
-      cuerpo.append(secIng, secPasos);
-      articulo.append(cuerpo, pieHoja);
-
-      contenedorHojasRecetas.appendChild(articulo);
     });
+
+    // Numerar todas las hojas correlativamente al pie
+    hojasGeneradas.forEach((h, idx) => {
+      h.numSpan.textContent = String(idx + 1).padStart(2, "0");
+    });
+
+    renderizarIndice(mapaPaginasInicio);
+  }
+
+  // Repaginar suavemente si cambia el ancho de ventana (ej. rotar celular)
+  let ultimoAncho = window.innerWidth;
+  let timerResize = null;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === ultimoAncho) return;
+    ultimoAncho = window.innerWidth;
+    clearTimeout(timerResize);
+    timerResize = setTimeout(renderizarLibroPaginado, 180);
+  });
+
+  /* ------------------------------------------------------------------------
+     Ventana de video (modal nativo <dialog>)
+     ------------------------------------------------------------------------ */
+  const dialogoVideo = document.getElementById("dialogo-video");
+  const cuerpoDialogoVideo = document.getElementById("cuerpo-dialogo-video");
+  const tituloDialogoVideo = document.getElementById("titulo-dialogo-video");
+  const btnCerrarVideo = document.getElementById("btn-cerrar-video");
+
+  function obtenerIdYoutube(url) {
+    const coincidencia = String(url).match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/
+    );
+    return coincidencia ? coincidencia[1] : null;
+  }
+
+  function limpiarVideo() {
+    if (cuerpoDialogoVideo) cuerpoDialogoVideo.innerHTML = "";
+  }
+
+  function abrirVideo(url, titulo) {
+    if (!dialogoVideo || !cuerpoDialogoVideo) return;
+    limpiarVideo();
+    tituloDialogoVideo.textContent = titulo;
+
+    const idYoutube = obtenerIdYoutube(url);
+    if (idYoutube) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${idYoutube}?rel=0&autoplay=1`;
+      iframe.title = `Video: ${titulo}`;
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+      iframe.allowFullscreen = true;
+      cuerpoDialogoVideo.appendChild(iframe);
+    } else {
+      const video = document.createElement("video");
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.src = url;
+      video.addEventListener("error", () => {
+        limpiarVideo();
+        const aviso = document.createElement("p");
+        aviso.className = "aviso-video";
+        aviso.textContent = "Este video todavía no está disponible.";
+        cuerpoDialogoVideo.appendChild(aviso);
+      });
+      cuerpoDialogoVideo.appendChild(video);
+    }
+
+    dialogoVideo.showModal();
+  }
+
+  function inicializarDialogoVideo() {
+    if (!dialogoVideo) return;
+    btnCerrarVideo.addEventListener("click", () => dialogoVideo.close());
+    dialogoVideo.addEventListener("click", (e) => {
+      if (e.target === dialogoVideo) dialogoVideo.close();
+    });
+    dialogoVideo.addEventListener("close", limpiarVideo);
   }
 
   // Arranque
   inicializarMenuYTamano();
+  inicializarDialogoVideo();
   inicializarPortada();
-  renderizarIndice();
-  renderizarHojasRecetas();
+  renderizarLibroPaginado();
 })();
