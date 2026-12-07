@@ -1,0 +1,9 @@
+# Archivos locales de desarrollo y pruebas
+server.js
+iniciar-servidor.bat
+laboratorio-ornamentos.html
+LEEME.txt
+
+# Sistema
+.DS_Store
+Thumbs.db

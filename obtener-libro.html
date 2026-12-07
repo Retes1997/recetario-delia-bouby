@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <title>Libro Digital — El Recetario de Delia Bouby Morales</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-text-size="normal">
+  <header class="barra-superior">
+    <div class="barra-superior-interior">
+      <a href="index.html" class="logo-marca" aria-label="Volver al recetario de Delia Bouby Morales">
+        <span class="monograma-oro" aria-hidden="true">DBM</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="contenedor-libro-a4">
+    <article class="tarjeta-porcelana hoja-a4">
+      <p class="subtitulo-coleccion centro">Edición Digital</p>
+      <h1 class="titulo-seccion">El Recetario de Delia Bouby Morales</h1>
+
+      <div class="divisor-europeo" aria-hidden="true">
+        <svg class="divisor-svg-libro" viewBox="0 0 280 26" aria-hidden="true">
+          <line x1="0" y1="13" x2="124" y2="13" stroke="currentColor" stroke-width="1.05"/>
+          <polygon points="136,4 144,4 144,8 148,8 148,17 144,17 144,21 136,21 136,17 132,17 132,8 136,8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <polygon points="140,9.5 143.5,13 140,16.5 136.5,13" fill="currentColor"/>
+          <line x1="156" y1="13" x2="280" y2="13" stroke="currentColor" stroke-width="1.05"/>
+        </svg>
+      </div>
+
+      <div class="cuerpo-receta">
+        <section class="bloque-ingredientes">
+          <h2 class="subtitulo-receta">Libro Digital</h2>
+          <p>Solo haga clic en el botón para obtener el libro.</p>
+          <a href="index.html" class="indicador-bajar" onclick="window.open('index.html', '_blank'); return false;">
+            Obtener el libro
+          </a>
+        </section>
+      </div>
+
+      <footer class="pie-pagina-hoja">
+        <a href="index.html" class="btn-pagina-libro centro-indice">← Volver al Recetario</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="pie-pagina">
+    <p>Delia Bouby Morales · Distrito de Parcoy, provincia de Pataz, región La Libertad (6 de marzo de 1941)</p>
+  </footer>
+</body>
+</html>

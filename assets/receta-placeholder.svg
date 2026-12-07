@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Espacio reservado para la fotografía de la receta">
+  <rect width="640" height="360" fill="#F7F0E3"/>
+  <rect x="14" y="14" width="612" height="332" rx="6" fill="none" stroke="#D8C7A8" stroke-width="1.2"/>
+  <g transform="translate(260,150)" color="#9C7A38">
+    <line x1="0" y1="13" x2="44" y2="13" stroke="currentColor" stroke-width="1"/>
+    <polygon points="56,4 64,4 64,8 68,8 68,17 64,17 64,21 56,21 56,17 52,17 52,8 56,8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <polygon points="60,9.5 63.5,13 60,16.5 56.5,13" fill="currentColor"/>
+    <line x1="76" y1="13" x2="120" y2="13" stroke="currentColor" stroke-width="1"/>
+  </g>
+  <text x="320" y="204" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#695545" font-style="italic">
+    Espacio para la fotografía
+  </text>
+</svg>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <title>El Recetario de Delia Bouby Morales</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="recetas.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-text-size="normal">
+  <a href="#indice-recetario" class="skip-link">Ir al índice del recetario</a>
+
+  <!-- Header minimalista: Logo a la izquierda + Botón de menú hamburguesa a la derecha -->
+  <header class="barra-superior">
+    <div class="barra-superior-interior">
+      <a href="#portada" id="btn-logo-inicio" class="logo-marca" aria-label="Ir a la portada de Delia Bouby Morales">
+        <span class="monograma-oro" aria-hidden="true">DBM</span>
+      </a>
+
+      <div class="contenedor-menu">
+        <button
+          type="button"
+          id="btn-menu-hamburguesa"
+          class="btn-hamburguesa"
+          aria-expanded="false"
+          aria-controls="menu-desplegable"
+          aria-label="Abrir menú de opciones"
+        >
+          <span class="lineas-hamburguesa" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div id="menu-desplegable" class="menu-desplegable" hidden>
+          <p class="titulo-menu-desplegable">Tamaño de la letra</p>
+          <div class="opciones-tamano-par" role="group" aria-label="Tamaño de la letra">
+            <button type="button" id="btn-texto-normal" class="btn-tamano-card" aria-pressed="true">
+              <span class="muestra-aa" aria-hidden="true">Aa</span>
+              <span>Normal</span>
+            </button>
+            <button type="button" id="btn-texto-grande" class="btn-tamano-card" aria-pressed="false">
+              <span class="muestra-aa-grande" aria-hidden="true">AA</span>
+              <span>Grande</span>
+            </button>
+          </div>
+          <div class="separador-menu" aria-hidden="true"></div>
+          <a href="obtener-libro.html" class="link-obtener-libro">
+            <span>Libro digital</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+    <div id="anuncio-estado" class="visually-hidden" aria-live="polite"></div>
+
+    <!-- ==========================================
+         HOJA 1: PORTADA EDITORIAL A4 (3 ZONAS)
+         ========================================== -->
+    <section id="portada" class="portada-hero-pantalla" aria-labelledby="titulo-portada">
+      <div class="tarjeta-porcelana portada-hero">
+        <!-- Zona Superior: Cabeza de edición -->
+        <header class="portada-cabeza">
+          <div class="portada-cintillo-meta">
+            <span>Edición Familiar</span>
+            <span>Parcoy, Pataz, La Libertad</span>
+          </div>
+          <p class="subtitulo-coleccion portada-lema">
+            Cocina Sana · Hierbas Naturales para Toda Clase de Enfermedades
+          </p>
+        </header>
+
+        <!-- Zona Central: Retrato, título y capítulos del libro -->
+        <div class="portada-centro">
+          <div class="portada-composicion">
+            <figure class="marco-abuelita">
+              <div class="camafeo-dorado">
+                <img
+                  id="foto-abuelita"
+                  src="assets/abuelita-placeholder.svg"
+                  alt="Retrato de Delia Bouby Morales"
+                  width="240"
+                  height="285"
+                >
+              </div>
+              <figcaption id="pie-foto-abuelita" class="pie-foto-abuelita">
+                Delia Bouby Morales
+              </figcaption>
+              <span class="origen-portada">
+                Parcoy, Pataz, La Libertad<br>
+                6 de marzo de 1941
+              </span>
+            </figure>
+
+            <div class="portada-texto-editorial">
+              <h1 id="titulo-portada" class="titulo-principal">
+                <span class="prefijo-titulo">El Recetario de</span>
+                <span id="nombre-principal-portada">Delia Bouby Morales</span>
+              </h1>
+
+              <div class="divisor-editorial" aria-hidden="true">
+                <svg class="divisor-svg-libro" viewBox="0 0 280 26" aria-hidden="true">
+                  <line x1="0" y1="13" x2="124" y2="13" stroke="currentColor" stroke-width="1.05"/>
+                  <polygon points="136,4 144,4 144,8 148,8 148,17 144,17 144,21 136,21 136,17 132,17 132,8 136,8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+                  <polygon points="140,9.5 143.5,13 140,16.5 136.5,13" fill="currentColor"/>
+                  <line x1="156" y1="13" x2="280" y2="13" stroke="currentColor" stroke-width="1.05"/>
+                </svg>
+              </div>
+
+              <div id="dedicatoria-portada" class="dedicatoria">
+                <p>
+                  Nacida en Parcoy, entre las montañas de Pataz, Delia Bouby Morales conserva y
+                  comparte con orgullo el valor de cocinar sano y aliviar con lo que da la tierra.
+                </p>
+                <p>
+                  Este libro reúne sus guisos de casa, los platos típicos de su pueblo, sus molientes
+                  tibios y sus remedios de hierbas naturales para distintas dolencias; preparados
+                  sencillos hechos con paciencia, experiencia y cariño para cuidar a la familia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zona Inferior: Pie editorial de portada -->
+        <footer class="portada-pie">
+          <span>Delia Bouby Morales · Nacida el 6 de marzo de 1941 · Perú</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HOJA 2: ÍNDICE DEL LIBRO (FORMATO A4)
+         ========================================== -->
+    <div class="contenedor-libro-a4">
+      <section id="indice-recetario" class="tarjeta-porcelana hoja-a4 hoja-indice" aria-labelledby="titulo-indice">
+        <p class="subtitulo-coleccion centro">Índice del Recetario</p>
+        <h2 id="titulo-indice" class="titulo-seccion">
+          Elija qué desea preparar hoy
+        </h2>
+
+        <div class="divisor-europeo" aria-hidden="true">
+          <svg class="divisor-svg-libro" viewBox="0 0 280 26" aria-hidden="true">
+            <line x1="0" y1="13" x2="124" y2="13" stroke="currentColor" stroke-width="1.05"/>
+            <polygon points="136,4 144,4 144,8 148,8 148,17 144,17 144,21 136,21 136,17 132,17 132,8 136,8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            <polygon points="140,9.5 143.5,13 140,16.5 136.5,13" fill="currentColor"/>
+            <line x1="156" y1="13" x2="280" y2="13" stroke="currentColor" stroke-width="1.05"/>
+          </svg>
+        </div>
+
+        <nav aria-label="Índice de capítulos y recetas">
+          <div id="lista-categorias" class="lista-capitulos-indice">
+            <!-- Se llena dinámicamente desde app.js -->
+          </div>
+        </nav>
+      </section>
+
+      <!-- ==========================================
+           HOJAS 3..N: TODAS LAS RECETAS EN HOJAS A4
+           ========================================== -->
+      <div id="contenedor-hojas-recetas" class="contenedor-hojas-recetas">
+        <!-- Se llena dinámicamente desde app.js -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie-pagina">
+    <p id="texto-pie-pagina">Delia Bouby Morales · Distrito de Parcoy, provincia de Pataz, región La Libertad (6 de marzo de 1941)</p>
+  </footer>
+</body>
+</html>
